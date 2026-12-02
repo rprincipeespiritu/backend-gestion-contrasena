@@ -38,10 +38,14 @@ model Folder {
   userId     String
   user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
   nameCipher String
+  parentId   String?
+  parent     Folder?     @relation("FolderHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children   Folder[]    @relation("FolderHierarchy")
   createdAt  DateTime    @default(now())
   items      VaultItem[]
 
   @@index([userId])
+  @@index([parentId])
 }
 
 model VaultItem {

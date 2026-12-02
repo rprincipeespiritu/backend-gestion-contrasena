@@ -20,8 +20,8 @@ export function trialDays() {
 }
 
 export function freeItemLimit() {
-  const n = Number(process.env.FREE_ITEM_LIMIT ?? 50);
-  return Number.isFinite(n) && n > 0 ? Math.floor(n) : 50;
+  const n = Number(process.env.FREE_ITEM_LIMIT ?? 100);
+  return Number.isFinite(n) && n >= 1 ? Math.floor(n) : 100;
 }
 
 export function freeMaskLimit() {
